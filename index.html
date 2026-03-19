@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuida la Naturaleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro: #1a3a2a;
+    --verde-medio: #2d6a4f;
+    --verde-claro: #52b788;
+    --verde-suave: #95d5b2;
+    --verde-palido: #d8f3dc;
+    --blanco: #f8fff9;
+    --hoja: #40916c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 50%, var(--hoja) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2352b788' fill-opacity='0.08'%3E%3Cpath d='M40 0C40 22.09 22.09 40 0 40c22.09 0 40 17.91 40 40 0-22.09 17.91-40 40-40-22.09 0-40-17.91-40-40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  .leaf-deco {
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.07;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+  }
+  .leaf-deco:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+  .leaf-deco:nth-child(2) { top: 15%; right: 5%; animation-delay: 2s; font-size: 5rem; }
+  .leaf-deco:nth-child(3) { bottom: 10%; left: 8%; animation-delay: 4s; font-size: 6rem; }
+  .leaf-deco:nth-child(4) { bottom: 20%; right: 3%; animation-delay: 1s; font-size: 10rem; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--verde-suave);
+    padding: 0.4rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+    animation: fadeDown 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s ease 0.2s forwards;
+    opacity: 0;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--verde-suave);
+  }
+
+  .hero p {
+    max-width: 560px;
+    color: rgba(255,255,255,0.75);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s ease 0.4s forwards;
+    opacity: 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeDown 0.8s ease 0.8s forwards;
+    opacity: 0;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollLine 1.5s ease infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--verde-palido);
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-item { padding: 1rem; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--verde-medio);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--hoja);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--verde-palido);
+    color: var(--hoja);
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--verde-oscuro);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    color: #5a7a68;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* INFO CARDS */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    background: #fff;
+    border: 1px solid #e0f0e6;
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--verde-claro), var(--verde-suave));
+  }
+
+  .info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(45, 106, 79, 0.12);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+    color: var(--verde-oscuro);
+  }
+
+  .info-card p {
+    color: #5a7a68;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  /* RETOS */
+  .retos-section {
+    background: linear-gradient(180deg, var(--verde-palido) 0%, #fff 100%);
+    padding: 5rem 2rem;
+  }
+
+  .retos-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .reto-card {
+    background: #fff;
+    border: 2px solid #e0f0e6;
+    border-radius: 20px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reto-card.done {
+    background: linear-gradient(135deg, #f0fff4, #e8f8ef);
+    border-color: var(--verde-claro);
+  }
+
+  .reto-card.done::after {
+    content: '¡Cumplido! 🌱';
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: var(--verde-claro);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+  }
+
+  .reto-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--verde-palido);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+  }
+
+  .reto-card.done .reto-icon {
+    background: var(--verde-suave);
+    transform: scale(1.1);
+  }
+
+  .reto-content { flex: 1; }
+
+  .reto-difficulty {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+  .diff-facil { background: #d8f3dc; color: #2d6a4f; }
+  .diff-medio { background: #fff3cd; color: #856404; }
+  .diff-dificil { background: #fde8e8; color: #c0392b; }
+
+  .reto-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    color: var(--verde-oscuro);
+  }
+
+  .reto-card.done .reto-content h3 {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .reto-content p {
+    color: #6b8c75;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .btn-cumplir {
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-cumplir:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(45, 106, 79, 0.3);
+  }
+
+  .btn-cumplir.done-btn {
+    background: linear-gradient(135deg, #a0c4a0, #c8e6c9);
+    color: #2d6a4f;
+    cursor: default;
+  }
+
+  .btn-deshacer {
+    background: none;
+    border: 1px solid #ccc;
+    color: #888;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-deshacer:hover { border-color: #999; color: #555; }
+
+  /* PROGRESO */
+  .progreso-bar-wrap {
+    background: #e0f0e6;
+    border-radius: 999px;
+    height: 10px;
+    margin: 2rem 0 0.5rem;
+    overflow: hidden;
+  }
+
+  .progreso-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-claro), var(--verde-suave));
+    border-radius: 999px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .progreso-label {
+    color: var(--hoja);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* QUOTE */
+  .quote-section {
+    background: var(--verde-oscuro);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .quote-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .quote-section blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--verde-suave);
+    line-height: 1.4;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .quote-author {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0f2318;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  footer span { color: var(--verde-claro); }
+
+  /* COUNTER BADGE */
+  .counter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--verde-claro);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 600px) {
+    .reto-card { flex-direction: column; gap: 1rem; }
+    .reto-card.done::after { position: static; display: inline-block; margin-bottom: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="leaf-deco">🍃</div>
+  <div class="leaf-deco">🌿</div>
+  <div class="leaf-deco">🌱</div>
+  <div class="leaf-deco">🍂</div>
+
+  <div class="hero-badge">🌍 Planeta Vivo</div>
+  <h1>Cuida la <em>Naturaleza</em>,<br>cuida tu futuro</h1>
+  <p>Cada acción cuenta. Descubre cómo tus pequeños hábitos cotidianos pueden transformar el planeta para las próximas generaciones.</p>
+  <div class="scroll-hint">Explora</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-number">1M+</span>
+    <span class="stat-label">Especies en riesgo</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">15B</span>
+    <span class="stat-label">Árboles talados al año</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">8M</span>
+    <span class="stat-label">Ton. de plástico en océanos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">1.5°C</span>
+    <span class="stat-label">Límite de calentamiento</span>
+  </div>
+</div>
+
+<!-- INFO SECTION -->
+<section>
+  <span class="section-tag">¿Por qué importa?</span>
+  <h2 class="section-title">Pilares del cuidado ambiental</h2>
+  <p class="section-subtitle">La naturaleza nos da aire limpio, agua, alimentos y salud mental. Protegerla es protegernos a nosotros mismos.</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="card-icon">🌊</span>
+      <h3>Cuida el Agua</h3>
+      <p>El 97% del agua en la Tierra es salada. Solo el 3% es dulce y mucha está congelada. Cada gota que ahorramos es vital para el ecosistema y para las generaciones futuras.</p>
+    </div>
+    <div class="info-card">
+      <span class="card-icon">🌳</span>
+      <h3>Protege los Bosques</h3>
+      <p>Los bosques absorben CO₂, albergan el 80% de la biodiversidad terrestre y regulan el clima. Un árbol puede absorber hasta 22 kg de CO₂ al año.</p>
+    </div>
+    <div class="info-card">
+      <span class="card-icon">♻️</span>
+      <h3>Reduce y Recicla</h3>
+      <p>Reciclar una tonelada de papel salva 17 árboles y 26,000 litros de agua. Reducir el consumo siempre es mejor que reciclar: el menos residuo, más limpio el planeta.</p>
+    </div>
+    <div class="info-card">
+      <span class="card-icon">🐝</span>
+      <h3>Biodiversidad</h3>
+      <p>Las abejas polinizan 1/3 de los alimentos que consumimos. Sin biodiversidad, los ecosistemas colapsan. Plantar flores nativas puede marcar una gran diferencia.</p>
+    </div>
+    <div class="info-card">
+      <span class="card-icon">🌬️</span>
+      <h3>Aire Limpio</h3>
+      <p>La contaminación del aire causa 7 millones de muertes al año. Usar transporte sostenible, evitar quemas y plantar vegetación urbana mejora la calidad del aire.</p>
+    </div>
+    <div class="info-card">
+      <span class="card-icon">🌱</span>
+      <h3>Suelo Sano</h3>
+      <p>El suelo tarda miles de años en formarse. La agricultura sostenible, el compostaje y evitar químicos agresivos mantienen vivo este recurso fundamental.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RETOS -->
+<div class="retos-section">
+  <div class="retos-inner">
+    <span class="section-tag">Acción directa</span>
+    <h2 class="section-title">Retos por la Naturaleza</h2>
+    <p class="section-subtitle">Comprométete con estos retos y marca cada uno como cumplido. ¡Pequeños pasos, grandes cambios!</p>
+
+    <div class="counter-badge" id="counterBadge">
+      🌿 <span id="counterText">0 de 8 retos completados</span>
+    </div>
+
+    <div class="progreso-bar-wrap">
+      <div class="progreso-bar" id="progresoBarra" style="width:0%"></div>
+    </div>
+    <div class="progreso-label" id="progresoLabel">0% completado</div>
+
+    <br>
+
+    <!-- RETO 1 -->
+    <div class="reto-card" id="reto-1">
+      <div class="reto-icon">🚿</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-facil">Fácil</span>
+        <h3>Ducha de 5 minutos</h3>
+        <p>Reduce tu tiempo de ducha a 5 minutos durante una semana. Puedes ahorrar hasta 45 litros de agua por ducha.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-1')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 2 -->
+    <div class="reto-card" id="reto-2">
+      <div class="reto-icon">🛍️</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-facil">Fácil</span>
+        <h3>Di no al plástico de un solo uso</h3>
+        <p>Durante 30 días, rechaza bolsas, popotes y cubiertos de plástico. Usa alternativas reutilizables.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-2')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 3 -->
+    <div class="reto-card" id="reto-3">
+      <div class="reto-icon">🚶</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-facil">Fácil</span>
+        <h3>Camina o usa bici</h3>
+        <p>Elige caminar o andar en bicicleta para trayectos menores a 2 km durante una semana completa.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-3')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 4 -->
+    <div class="reto-card" id="reto-4">
+      <div class="reto-icon">🌿</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-medio">Intermedio</span>
+        <h3>Planta algo verde</h3>
+        <p>Siembra una planta, ya sea en maceta o en el jardín. Las plantas nativas son las mejores para el ecosistema local.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-4')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 5 -->
+    <div class="reto-card" id="reto-5">
+      <div class="reto-icon">🍽️</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-medio">Intermedio</span>
+        <h3>Un día vegetariano a la semana</h3>
+        <p>La producción de carne genera el 14.5% de emisiones globales. Adoptar un día sin carne puede reducir tu huella de carbono hasta un 20%.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-5')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 6 -->
+    <div class="reto-card" id="reto-6">
+      <div class="reto-icon">🗑️</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-medio">Intermedio</span>
+        <h3>Limpia tu entorno</h3>
+        <p>Organiza o únete a una jornada de limpieza en tu parque, playa o calle. Invita a al menos 3 personas a participar.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-6')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 7 -->
+    <div class="reto-card" id="reto-7">
+      <div class="reto-icon">🌞</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-dificil">Avanzado</span>
+        <h3>Reduce tu consumo eléctrico un 20%</h3>
+        <p>Apaga los aparatos en lugar de dejarlos en standby, usa LEDs y aprovecha la luz natural. Monitorea tu factura eléctrica mensual.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-7')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+    <!-- RETO 8 -->
+    <div class="reto-card" id="reto-8">
+      <div class="reto-icon">🌍</div>
+      <div class="reto-content">
+        <span class="reto-difficulty diff-dificil">Avanzado</span>
+        <h3>Calcula y compensa tu huella de carbono</h3>
+        <p>Usa una calculadora de huella de carbono en línea, identifica tus mayores fuentes de emisión y adopta al menos 3 cambios concretos para reducirla.</p>
+        <button class="btn-cumplir" onclick="marcarReto('reto-8')">✓ Marcar como cumplido</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-inner">
+    <blockquote>"La Tierra no es una herencia de nuestros padres, sino un préstamo de nuestros hijos."</blockquote>
+    <div class="quote-author">— Proverbio Nativo Americano</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Hecho con 💚 por el amor a la naturaleza · <span>Cuida el planeta, es el único que tenemos</span>
+</footer>
+
+<script>
+  const totalRetos = 8;
+  const completados = new Set();
+
+  function actualizarProgreso() {
+    const n = completados.size;
+    const pct = Math.round((n / totalRetos) * 100);
+    document.getElementById('progresoBarra').style.width = pct + '%';
+    document.getElementById('progresoLabel').textContent = pct + '% completado';
+    document.getElementById('counterText').textContent = n + ' de ' + totalRetos + ' retos completados';
+  }
+
+  function marcarReto(id) {
+    const card = document.getElementById(id);
+    const btn = card.querySelector('.btn-cumplir');
+
+    completados.add(id);
+    card.classList.add('done');
+
+    btn.textContent = '✅ ¡Cumplido!';
+    btn.classList.add('done-btn');
+    btn.disabled = true;
+
+    // Añadir botón deshacer
+    if (!card.querySelector('.btn-deshacer')) {
+      const undoBtn = document.createElement('button');
+      undoBtn.className = 'btn-deshacer';
+      undoBtn.textContent = 'Deshacer';
+      undoBtn.onclick = () => deshacerReto(id);
+      btn.parentNode.insertBefore(undoBtn, btn.nextSibling);
+    }
+
+    actualizarProgreso();
+  }
+
+  function deshacerReto(id) {
+    const card = document.getElementById(id);
+    const btn = card.querySelector('.btn-cumplir');
+    const undoBtn = card.querySelector('.btn-deshacer');
+
+    completados.delete(id);
+    card.classList.remove('done');
+
+    btn.textContent = '✓ Marcar como cumplido';
+    btn.classList.remove('done-btn');
+    btn.disabled = false;
+
+    if (undoBtn) undoBtn.remove();
+
+    actualizarProgreso();
+  }
+
+  // Intersection Observer for subtle scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.info-card, .reto-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
